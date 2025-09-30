@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Personal Web</title>
+  <!-- File CSS Eksternal -->
+  <link rel="stylesheet" href="styles.css" />
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"
+    defer
+  ></script>
+</head>
+<body class="light">
+  <header class="navbar">
+    <div class="navbar-start"></div>
+
+    <!-- Menu -->
+    <nav class="navbar-center">
+      <ul class="menu">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Moment</a></li>
+        <li><a href="#">2025</a></li>
+      </ul>
+    </nav>
+
+
+    <!-- Lokasi -->
+     <div class="navbar-end1">
+        <button id="openMapsBtn" class="btn btn-outline-primary btn-sm" title="Buka Lokasi di Google Maps">
+          📍 Buka Lokasi
+        </button>
+
+    <!-- Right Side -->
+    <div class="navbar-end2">
+      <button class="menu-toggle">☰</button>
+      <select class="theme-select">
+        <option value="light">🌞 Light</option>
+        <option value="dark">🌙 Dark</option>
+        <option value="forest">🌳 Forest</option>
+        <option value="sunset">🌅 Sunset</option>
+      </select>
+    </div>
+  </header>
+
+  <!-- Konten Pertama -->
+<div class="card-container">
+  <div class="card" style="width: 10rem;">
+    <img src="img/testfoto2.jpeg" class="card-img-top" alt="...">
+    <div class="card-body">
+      <p class="card-text">Gambar 1</p>
+    </div>
+  </div>
+  <div class="card" style="width: 10rem;">
+    <img src="img/fototest1.png" class="card-img-top" alt="...">
+    <div class="card-body">
+      <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
+      <a href="#" class="btn btn-primary">Go somewhere</a>
+    </div>
+  </div>
+  <!-- ulangi sampai 10 gambar -->
+  <div class="card" style="width: 10rem;">
+    <img src="img/fototest1.png" class="card-img-top" alt="...">
+    <div class="card-body">
+      <p class="card-text">Gambar 3</p>
+      </div>
+  </div>
+  <div class="card" style="width: 10rem;">
+    <img src="img/fototest1.png" class="card-img-top" alt="...">
+    <div class="card-body">
+      <p class="card-text">Gambar 4</p>
+      </div>
+  </div>
+  <div class="card" style="width: 10rem;">
+    <img src="img/fototest1.png" class="card-img-top" alt="...">
+    <div class="card-body">
+      <p class="card-text">Gambar 5</p>
+    </div>
+  </div>
+</div>
+
+
+  <!-- Chat Bubble -->
+  <button class="chat-btn">💬</button>
+  <div class="chat-box">
+    <div class="chat-header">Chat in here kalo kamu gabut xixi</div>
+    <div class="chat-messages" id="chatMessages">
+      <p><b>Bot:</b> Bot Biyan</p>
+    </div>
+    <div class="chat-input">
+      <input type="text" id="chatInput" placeholder="Tulis pesan..." />
+      <button id="sendBtn">➤</button>
+    </div>
+  </div>
+
+  <script>
+    // Toggle Menu
+    const toggleBtn = document.querySelector(".menu-toggle");
+    const menu = document.querySelector(".menu");
+    toggleBtn.addEventListener("click", () => {
+      menu.classList.toggle("active");
+    });
+
+    // Theme Selector
+    const themeSelect = document.querySelector(".theme-select");
+    const body = document.body;
+    themeSelect.addEventListener("change", (e) => {
+      body.className = e.target.value;
+    });
+    body.className = themeSelect.value;
+
+    // Chat Bubble
+    const chatBtn = document.querySelector(".chat-btn");
+    const chatBox = document.querySelector(".chat-box");
+    const sendBtn = document.querySelector("#sendBtn");
+    const chatInput = document.querySelector("#chatInput");
+    const chatMessages = document.querySelector("#chatMessages");
+
+    chatBtn.addEventListener("click", () => {
+      chatBox.style.display = chatBox.style.display === "flex" ? "none" : "flex";
+    });
+
+    sendBtn.addEventListener("click", sendMessage);
+    chatInput.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") sendMessage();
+    });
+
+    function sendMessage() {
+      const msg = chatInput.value.trim();
+      if (msg === "") return;
+      const p = document.createElement("p");
+      p.innerHTML = `<b>You:</b> ${msg}`;
+      chatMessages.appendChild(p);
+      chatInput.value = "";
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+
+      // Auto reply sederhana
+      setTimeout(() => {
+        const reply = document.createElement("p");
+        reply.innerHTML = `<b>Bot:</b> Terima kasih sudah kirim pesan "${msg}" 😊`;
+        chatMessages.appendChild(reply);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }, 500);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,295 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Light Theme */
+body.light {
+  background: #f9f9f9;
+  color: #222;
+}
+
+.light .navbar {
+  background: #ffffff;
+  color: #222;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.light .menu li a {
+  color: #222;
+}
+
+.light .menu li a:hover {
+  color: #007bff;
+}
+
+/* Dark Theme */
+body.dark {
+  background: #121212;
+  color: #eee;
+}
+
+.dark .navbar {
+  background: #333;
+  color: #fff;
+}
+
+.dark .menu li a {
+  color: #fff;
+}
+
+.dark .menu li a:hover {
+  color: #ff9800;
+}
+
+/* Forest Theme */
+body.forest {
+  background: #1b4332;
+  color: #d8f3dc;
+}
+
+.forest .navbar {
+  background: #2d6a4f;
+  color: #d8f3dc;
+}
+
+.forest .menu li a {
+  color: #d8f3dc;
+}
+
+.forest .menu li a:hover {
+  color: #95d5b2;
+}
+
+/* Sunset Theme */
+body.sunset {
+  background: #ffedd8;
+  color: #4a2c2a;
+}
+
+.sunset .navbar {
+  background: #ff9e80;
+  color: #4a2c2a;
+}
+
+.sunset .menu li a {
+  color: #4a2c2a;
+}
+
+.sunset .menu li a:hover {
+  color: #d84315;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.brand {
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-decoration: none;
+  color: inherit;
+}
+
+.menu {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.menu li a {
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+/* Buttons */
+.menu-toggle {
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  background: transparent;
+  color: inherit;
+}
+
+.theme-select {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.navbar-end1 {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.navbar-end2 {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/*card tampilan atas */
+.card-container {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  padding: 1rem;
+  scroll-behavior: smooth;
+}
+
+.card-container::-webkit-scrollbar {
+  height: 8px;
+}
+
+.card-container::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+}
+
+.card {
+  flex: 0 0 auto; /* supaya card tidak mengecil */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card-img-top {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+.card-body {
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .navbar {
+    flex-wrap: wrap;
+  }
+  .navbar-center {
+    width: 100%;
+  }
+  .menu {
+    flex-direction: column;
+    width: 100%;
+    display: none;
+    padding: 10px;
+    border-radius: 6px;
+  }
+  .menu.active {
+    display: flex;
+  }
+  .menu li {
+    padding: 10px 0;
+  }
+}
+
+/* Chat Bubble */
+.chat-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: none;
+  background: #007bff;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  z-index: 2000;
+}
+
+.chat-box {
+  position: fixed;
+  bottom: 90px;
+  right: 20px;
+  width: 300px;
+  height: 400px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 1999;
+}
+
+.chat-header {
+  background: #007bff;
+  color: white;
+  padding: 10px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.chat-messages {
+  flex: 1;
+  padding: 10px;
+  overflow-y: auto;
+  font-size: 14px;
+}
+
+.chat-input {
+  display: flex;
+  border-top: 1px solid #ccc;
+}
+
+.chat-input input {
+  flex: 1;
+  border: none;
+  padding: 10px;
+  font-size: 14px;
+}
+
+.chat-input button {
+  border: none;
+  background: #007bff;
+  color: white;
+  padding: 10px 15px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+/* Scrollbar styling for chat messages */
+.chat-messages::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 123, 255, 0.5);
+  border-radius: 3px;
+}
